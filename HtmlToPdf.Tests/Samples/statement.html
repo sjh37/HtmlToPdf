@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Billing statement - August 2026</title>
+<style>
+    :root {
+        --ink: #1a2332;
+        --muted: #6b7684;
+        --line: #dfe3e8;
+        --accent: #1f4e79;
+        --wash: #f5f7fa;
+        --debit: #a13a2c;
+        --credit: #1f6b4a;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Liberation Sans', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+        font-size: 9.5pt;
+        line-height: 1.4;
+        color: var(--ink);
+    }
+
+    .masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+    .brand { display: flex; align-items: flex-start; gap: 12px; }
+    .brand-name { font-size: 16pt; font-weight: 700; color: var(--accent); letter-spacing: -0.2px; }
+    .brand-line { font-size: 8pt; color: var(--muted); margin-top: 1px; }
+    .doc-title { font-size: 19pt; font-weight: 300; letter-spacing: 3px; color: var(--accent); text-align: right; }
+    .doc-ref { font-size: 8.5pt; color: var(--muted); text-align: right; margin-top: 2px; }
+
+    .rule { height: 2px; background: var(--accent); margin: 12px 0 18px; }
+
+    .summary { display: flex; gap: 10px; margin-bottom: 18px; }
+    .card { flex: 1; background: var(--wash); border-top: 3px solid var(--accent); padding: 10px 12px; }
+    .card.alert { border-top-color: var(--debit); }
+    .card h2 { font-size: 7pt; text-transform: uppercase; letter-spacing: 1px; color: var(--muted); margin-bottom: 4px; }
+    .card .figure { font-size: 14pt; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .card .figure.debit { color: var(--debit); }
+    .card .sub { font-size: 8pt; color: var(--muted); margin-top: 1px; }
+
+    h3 {
+        font-size: 8pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px;
+        color: var(--muted); margin: 20px 0 7px;
+    }
+
+    table { width: 100%; border-collapse: collapse; }
+    /* Repeats the header row on every page the table spans - the whole point of the second page here. */
+    thead { display: table-header-group; }
+    tfoot { display: table-row-group; }
+    tr { page-break-inside: avoid; }
+    thead th {
+        background: var(--accent); color: #fff; font-size: 7.5pt; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.8px; padding: 6px 8px; text-align: left;
+    }
+    thead th.num { text-align: right; }
+    tbody td { padding: 5px 8px; border-bottom: 1px solid var(--line); }
+    tbody td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tbody tr:nth-child(even) td { background: #fbfcfd; }
+    td.debit { color: var(--debit); }
+    td.credit { color: var(--credit); }
+    .ref { font-family: 'DejaVu Sans Mono', 'Liberation Mono', Consolas, monospace; font-size: 8.5pt; }
+
+    .ageing td, .ageing th { text-align: right; }
+    .ageing td:first-child, .ageing th:first-child { text-align: left; }
+    .ageing tr.total td { font-weight: 700; border-top: 2px solid var(--accent); }
+
+    .closing { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .closing table { width: 290px; }
+    .closing td { padding: 5px 8px; font-variant-numeric: tabular-nums; }
+    .closing td.label { color: var(--muted); text-align: right; }
+    .closing td.value { text-align: right; width: 110px; }
+    .closing tr.grand td { border-top: 2px solid var(--accent); padding-top: 8px; font-size: 12pt; font-weight: 700; }
+
+    .notice { margin-top: 22px; background: var(--wash); border-left: 3px solid var(--debit); padding: 11px 14px; font-size: 9pt; }
+    .notice strong { color: var(--debit); }
+
+    footer { margin-top: 22px; padding-top: 10px; border-top: 1px solid var(--line); font-size: 8pt; color: var(--muted); }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+    <div class="brand">
+        <svg width="38" height="38" viewBox="0 0 42 42" role="img" aria-label="ACME Corp Systems logo">
+            <rect width="42" height="42" rx="8" fill="#1f4e79"/>
+            <path d="M21 11 L32 31 H26.8 L24.9 27 H17.1 L15.2 31 H10 Z M21 18.5 L18.6 24 H23.4 Z" fill="#ffffff" fill-rule="evenodd"/>
+        </svg>
+        <div>
+            <div class="brand-name">ACME Corp Systems</div>
+            <div class="brand-line">Software Engineering &amp; Consultancy</div>
+        </div>
+    </div>
+    <div>
+        <div class="doc-title">STATEMENT</div>
+        <div class="doc-ref">Example Manufacturing PLC &middot; Account EX-0442<br>Period 01 Aug 2026 to 31 Aug 2026</div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="summary">
+    <div class="card">
+        <h2>Opening balance</h2>
+        <div class="figure">&pound;14,208.55</div>
+        <div class="sub">as at 01 Aug 2026</div>
+    </div>
+    <div class="card">
+        <h2>Invoiced</h2>
+        <div class="figure">&pound;38,902.71</div>
+        <div class="sub">17 documents</div>
+    </div>
+    <div class="card">
+        <h2>Received</h2>
+        <div class="figure">&pound;29,455.10</div>
+        <div class="sub">6 payments</div>
+    </div>
+    <div class="card alert">
+        <h2>Closing balance</h2>
+        <div class="figure debit">&pound;23,656.16</div>
+        <div class="sub">of which &pound;4,918.22 overdue</div>
+    </div>
+</div>
+
+<h3>Ageing analysis</h3>
+<table class="ageing">
+    <thead>
+        <tr>
+            <th>Account</th><th>Current</th><th>1-30 days</th><th>31-60 days</th><th>61-90 days</th><th>90+ days</th><th>Total</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>Example Manufacturing PLC</td>
+            <td class="num">&pound;18,737.94</td><td class="num">&pound;2,914.60</td><td class="num">&pound;1,388.22</td>
+            <td class="num">&pound;615.40</td><td class="num">&pound;0.00</td><td class="num">&pound;23,656.16</td>
+        </tr>
+        <tr class="total">
+            <td>Total</td>
+            <td class="num">&pound;18,737.94</td><td class="num">&pound;2,914.60</td><td class="num">&pound;1,388.22</td>
+            <td class="num">&pound;615.40</td><td class="num">&pound;0.00</td><td class="num">&pound;23,656.16</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>Transactions</h3>
+<table>
+    <thead>
+        <tr>
+            <th style="width:11%">Date</th>
+            <th style="width:15%">Reference</th>
+            <th style="width:40%">Description</th>
+            <th class="num" style="width:12%">Debit</th>
+            <th class="num" style="width:12%">Credit</th>
+            <th class="num" style="width:14%">Balance</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr><td>01 Aug</td><td class="ref">B/FWD</td><td>Balance brought forward</td><td class="num"></td><td class="num"></td><td class="num">&pound;14,208.55</td></tr>
+        <tr><td>01 Aug</td><td class="ref">INV-2026-0141</td><td>Managed support retainer - July 2026</td><td class="num debit">&pound;1,740.00</td><td class="num"></td><td class="num">&pound;15,948.55</td></tr>
+        <tr><td>02 Aug</td><td class="ref">INV-2026-0142</td><td>Senior engineering - sprint 11</td><td class="num debit">&pound;4,680.00</td><td class="num"></td><td class="num">&pound;20,628.55</td></tr>
+        <tr><td>03 Aug</td><td class="ref">PMT-8841</td><td>Payment received - BACS</td><td class="num"></td><td class="num credit">&pound;6,204.00</td><td class="num">&pound;14,424.55</td></tr>
+        <tr><td>04 Aug</td><td class="ref">INV-2026-0143</td><td>Production licence - Tier II renewal</td><td class="num debit">&pound;1,782.00</td><td class="num"></td><td class="num">&pound;16,206.55</td></tr>
+        <tr><td>05 Aug</td><td class="ref">INV-2026-0144</td><td>Data migration - batch 3 of 7</td><td class="num debit">&pound;2,340.00</td><td class="num"></td><td class="num">&pound;18,546.55</td></tr>
+        <tr><td>06 Aug</td><td class="ref">CRN-2026-0018</td><td>Credit note - duplicate licence line</td><td class="num"></td><td class="num credit">&pound;594.00</td><td class="num">&pound;17,952.55</td></tr>
+        <tr><td>07 Aug</td><td class="ref">INV-2026-0145</td><td>Expenses - travel, week 31</td><td class="num debit">&pound;418.66</td><td class="num"></td><td class="num">&pound;18,371.21</td></tr>
+        <tr><td>08 Aug</td><td class="ref">INV-2026-0146</td><td>Senior engineering - sprint 12</td><td class="num debit">&pound;4,680.00</td><td class="num"></td><td class="num">&pound;23,051.21</td></tr>
+        <tr><td>10 Aug</td><td class="ref">PMT-8867</td><td>Payment received - BACS</td><td class="num"></td><td class="num credit">&pound;8,120.40</td><td class="num">&pound;14,930.81</td></tr>
+        <tr><td>11 Aug</td><td class="ref">INV-2026-0147</td><td>Architecture review - phase 2</td><td class="num debit">&pound;3,400.00</td><td class="num"></td><td class="num">&pound;18,330.81</td></tr>
+        <tr><td>12 Aug</td><td class="ref">INV-2026-0148</td><td>Out-of-hours incident response</td><td class="num debit">&pound;1,275.00</td><td class="num"></td><td class="num">&pound;19,605.81</td></tr>
+        <tr><td>13 Aug</td><td class="ref">INV-2026-0149</td><td>Training - 2 day onsite workshop</td><td class="num debit">&pound;2,900.00</td><td class="num"></td><td class="num">&pound;22,505.81</td></tr>
+        <tr><td>14 Aug</td><td class="ref">PMT-8890</td><td>Payment received - CHAPS</td><td class="num"></td><td class="num credit">&pound;5,000.00</td><td class="num">&pound;17,505.81</td></tr>
+        <tr><td>15 Aug</td><td class="ref">INV-2026-0150</td><td>Senior engineering - sprint 13</td><td class="num debit">&pound;4,680.00</td><td class="num"></td><td class="num">&pound;22,185.81</td></tr>
+        <tr><td>17 Aug</td><td class="ref">INV-2026-0151</td><td>Infrastructure recharge - August</td><td class="num debit">&pound;964.22</td><td class="num"></td><td class="num">&pound;23,150.03</td></tr>
+        <tr><td>18 Aug</td><td class="ref">CRN-2026-0019</td><td>Credit note - SLA rebate, July</td><td class="num"></td><td class="num credit">&pound;312.00</td><td class="num">&pound;22,838.03</td></tr>
+        <tr><td>19 Aug</td><td class="ref">INV-2026-0152</td><td>Penetration test - external scope</td><td class="num debit">&pound;5,400.00</td><td class="num"></td><td class="num">&pound;28,238.03</td></tr>
+        <tr><td>20 Aug</td><td class="ref">PMT-8912</td><td>Payment received - BACS</td><td class="num"></td><td class="num credit">&pound;4,918.70</td><td class="num">&pound;23,319.33</td></tr>
+        <tr><td>21 Aug</td><td class="ref">INV-2026-0153</td><td>Expenses - accommodation, week 33</td><td class="num debit">&pound;586.40</td><td class="num"></td><td class="num">&pound;23,905.73</td></tr>
+        <tr><td>22 Aug</td><td class="ref">INV-2026-0154</td><td>Senior engineering - sprint 14</td><td class="num debit">&pound;4,680.00</td><td class="num"></td><td class="num">&pound;28,585.73</td></tr>
+        <tr><td>24 Aug</td><td class="ref">INV-2026-0155</td><td>Report authoring - compliance pack</td><td class="num debit">&pound;1,850.00</td><td class="num"></td><td class="num">&pound;30,435.73</td></tr>
+        <tr><td>25 Aug</td><td class="ref">PMT-8934</td><td>Payment received - BACS</td><td class="num"></td><td class="num credit">&pound;3,300.00</td><td class="num">&pound;27,135.73</td></tr>
+        <tr><td>26 Aug</td><td class="ref">INV-2026-0156</td><td>Database tuning - remediation sprint</td><td class="num debit">&pound;2,120.00</td><td class="num"></td><td class="num">&pound;29,255.73</td></tr>
+        <tr><td>27 Aug</td><td class="ref">CRN-2026-0020</td><td>Credit note - goodwill adjustment</td><td class="num"></td><td class="num credit">&pound;450.00</td><td class="num">&pound;28,805.73</td></tr>
+        <tr><td>28 Aug</td><td class="ref">INV-2026-0157</td><td>Disaster recovery rehearsal</td><td class="num debit">&pound;3,275.00</td><td class="num"></td><td class="num">&pound;32,080.73</td></tr>
+        <tr><td>28 Aug</td><td class="ref">PMT-8951</td><td>Payment received - CHAPS</td><td class="num"></td><td class="num credit">&pound;1,812.00</td><td class="num">&pound;30,268.73</td></tr>
+        <tr><td>29 Aug</td><td class="ref">INV-2026-0158</td><td>Senior engineering - sprint 15</td><td class="num debit">&pound;4,680.00</td><td class="num"></td><td class="num">&pound;34,948.73</td></tr>
+        <tr><td>30 Aug</td><td class="ref">ADJ-2026-0007</td><td>Rounding adjustment - period close</td><td class="num"></td><td class="num credit">&pound;2.57</td><td class="num">&pound;34,946.16</td></tr>
+        <tr><td>31 Aug</td><td class="ref">PMT-8977</td><td>Payment received - direct debit</td><td class="num"></td><td class="num credit">&pound;11,290.00</td><td class="num">&pound;23,656.16</td></tr>
+        <tr><td>31 Aug</td><td class="ref">C/FWD</td><td>Balance carried forward</td><td class="num"></td><td class="num"></td><td class="num">&pound;23,656.16</td></tr>
+    </tbody>
+</table>
+
+<div class="closing">
+    <table>
+        <tr><td class="label">Total debits</td><td class="value">&pound;51,371.28</td></tr>
+        <tr><td class="label">Total credits</td><td class="value">&minus;&pound;41,923.67</td></tr>
+        <tr class="grand"><td class="label">Balance due</td><td class="value">&pound;23,656.16</td></tr>
+    </table>
+</div>
+
+<div class="notice">
+    <strong>&pound;4,918.22 of this balance is now overdue.</strong>
+    Please arrange settlement of overdue items within 7 days. Where an invoice is disputed, notify
+    accounts@acme-corp-systems.example quoting the document reference so it can be placed on hold.
+</div>
+
+<footer>
+    ACME Corp Systems Limited &middot; Unit 1, Example Business Park, Anytown, AN1 1EX &middot; VAT GB123456789 &middot;
+    Company No. 00000000. This statement summarises the account as at 31 August 2026 and does not constitute a demand
+    for payment of items not yet due.
+</footer>
+
+</body>
+</html>

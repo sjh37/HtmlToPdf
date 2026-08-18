@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Invoice INV-2026-0184</title>
+<style>
+    :root {
+        --ink: #1a2332;
+        --muted: #6b7684;
+        --line: #dfe3e8;
+        --accent: #1f4e79;
+        --wash: #f5f7fa;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+        font-family: 'Liberation Sans', 'DejaVu Sans', 'Segoe UI', Arial, sans-serif;
+        font-size: 10.5pt;
+        line-height: 1.45;
+        color: var(--ink);
+        -webkit-font-smoothing: antialiased;
+    }
+
+    .masthead { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+    .brand { display: flex; align-items: flex-start; gap: 12px; }
+    .brand svg { flex: 0 0 auto; }
+    .brand-name { font-size: 17pt; font-weight: 700; color: var(--accent); letter-spacing: -0.2px; }
+    .brand-line { font-size: 8.5pt; color: var(--muted); margin-top: 1px; }
+
+    .doc-title { font-size: 24pt; font-weight: 300; letter-spacing: 5px; color: var(--accent); text-align: right; }
+    .doc-ref { font-size: 9pt; color: var(--muted); text-align: right; margin-top: 2px; }
+
+    .rule { height: 2px; background: var(--accent); margin: 14px 0 20px; }
+
+    .panels { display: flex; gap: 28px; margin-bottom: 26px; }
+    .panel { flex: 1; }
+    .panel h2 {
+        font-size: 7.5pt; font-weight: 700; text-transform: uppercase; letter-spacing: 1.1px;
+        color: var(--muted); margin-bottom: 5px;
+    }
+    .panel .who { font-weight: 700; }
+    .panel address { font-style: normal; color: #46505e; }
+
+    .meta { flex: 0 0 190px; }
+    .meta dl { display: grid; grid-template-columns: auto auto; gap: 3px 12px; font-size: 9.5pt; }
+    .meta dt { color: var(--muted); }
+    .meta dd { text-align: right; font-variant-numeric: tabular-nums; }
+    .meta dd.due { font-weight: 700; color: #a13a2c; }
+
+    table { width: 100%; border-collapse: collapse; }
+    thead th {
+        background: var(--accent); color: #fff; font-size: 8pt; font-weight: 700;
+        text-transform: uppercase; letter-spacing: 0.8px; padding: 8px 10px; text-align: left;
+    }
+    thead th.num { text-align: right; }
+    tbody td { padding: 9px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    tbody td.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+    tbody tr:nth-child(even) td { background: #fbfcfd; }
+    .item-name { font-weight: 600; }
+    .item-note { color: var(--muted); font-size: 9pt; margin-top: 1px; }
+
+    .totals { display: flex; justify-content: flex-end; margin-top: 14px; }
+    .totals table { width: 275px; }
+    .totals td { padding: 5px 10px; font-variant-numeric: tabular-nums; }
+    .totals td.label { color: var(--muted); text-align: right; }
+    .totals td.value { text-align: right; width: 105px; }
+    .totals tr.grand td { border-top: 2px solid var(--accent); padding-top: 8px; font-size: 12.5pt; font-weight: 700; }
+
+    .pay { margin-top: 30px; background: var(--wash); border-left: 3px solid var(--accent); padding: 13px 16px; }
+    .pay h2 { font-size: 7.5pt; text-transform: uppercase; letter-spacing: 1.1px; color: var(--muted); margin-bottom: 6px; }
+    .pay dl { display: grid; grid-template-columns: 105px auto; gap: 2px 0; font-size: 9.5pt; }
+    .pay dt { color: var(--muted); }
+    .pay dd { font-variant-numeric: tabular-nums; }
+
+    footer { margin-top: 26px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 8.5pt; color: var(--muted); }
+    footer strong { color: var(--ink); }
+</style>
+</head>
+<body>
+
+<div class="masthead">
+    <div class="brand">
+        <svg width="42" height="42" viewBox="0 0 42 42" role="img" aria-label="ACME Corp Systems logo">
+            <rect width="42" height="42" rx="8" fill="#1f4e79"/>
+            <path d="M21 11 L32 31 H26.8 L24.9 27 H17.1 L15.2 31 H10 Z M21 18.5 L18.6 24 H23.4 Z" fill="#ffffff" fill-rule="evenodd"/>
+        </svg>
+        <div>
+            <div class="brand-name">ACME Corp Systems</div>
+            <div class="brand-line">Software Engineering &amp; Consultancy</div>
+        </div>
+    </div>
+    <div>
+        <div class="doc-title">INVOICE</div>
+        <div class="doc-ref">INV-2026-0184</div>
+    </div>
+</div>
+
+<div class="rule"></div>
+
+<div class="panels">
+    <div class="panel">
+        <h2>From</h2>
+        <div class="who">ACME Corp Systems Limited</div>
+        <address>
+            Unit 1, Example Business Park<br>
+            Anytown, AN1 1EX<br>
+            United Kingdom<br>
+            VAT GB123456789<br>
+            Company No. 00000000
+        </address>
+    </div>
+    <div class="panel">
+        <h2>Bill to</h2>
+        <div class="who">Example Manufacturing PLC</div>
+        <address>
+            Accounts Payable<br>
+            2 Sample Industrial Estate<br>
+            Othertown, OT2 2EX<br>
+            United Kingdom<br>
+            PO 00000-X
+        </address>
+    </div>
+    <div class="panel meta">
+        <h2>Details</h2>
+        <dl>
+            <dt>Issued</dt><dd>18 Aug 2026</dd>
+            <dt>Terms</dt><dd>Net 30</dd>
+            <dt>Due</dt><dd class="due">17 Sep 2026</dd>
+            <dt>Currency</dt><dd>GBP (&pound;)</dd>
+        </dl>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th style="width:52%">Description</th>
+            <th class="num" style="width:10%">Qty</th>
+            <th class="num" style="width:19%">Unit price</th>
+            <th class="num" style="width:19%">Amount</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>
+                <div class="item-name">Platform migration - discovery phase</div>
+                <div class="item-note">Architecture review and target-state design</div>
+            </td>
+            <td class="num">6.0</td>
+            <td class="num">&pound;850.00</td>
+            <td class="num">&pound;5,100.00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="item-name">Senior engineering - implementation</div>
+                <div class="item-note">Sprint 14-16, 21 Jul to 14 Aug 2026</div>
+            </td>
+            <td class="num">14.5</td>
+            <td class="num">&pound;780.00</td>
+            <td class="num">&pound;11,310.00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="item-name">Managed support retainer</div>
+                <div class="item-note">August 2026, business hours, 4h response</div>
+            </td>
+            <td class="num">1</td>
+            <td class="num">&pound;1,450.00</td>
+            <td class="num">&pound;1,450.00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="item-name">Production licence - Tier II</div>
+                <div class="item-note">Annual, renews 01 Sep 2027</div>
+            </td>
+            <td class="num">3</td>
+            <td class="num">&pound;495.00</td>
+            <td class="num">&pound;1,485.00</td>
+        </tr>
+        <tr>
+            <td>
+                <div class="item-name">Expenses - travel and accommodation</div>
+                <div class="item-note">Recharged at cost, receipts on file</div>
+            </td>
+            <td class="num">1</td>
+            <td class="num">&pound;612.40</td>
+            <td class="num">&pound;612.40</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="totals">
+    <table>
+        <tr><td class="label">Subtotal</td><td class="value">&pound;19,957.40</td></tr>
+        <tr><td class="label">Discount (agreed 2.5%)</td><td class="value">&minus;&pound;498.94</td></tr>
+        <tr><td class="label">VAT at 20%</td><td class="value">&pound;3,891.69</td></tr>
+        <tr class="grand"><td class="label">Total due</td><td class="value">&pound;23,350.15</td></tr>
+    </table>
+</div>
+
+<div class="pay">
+    <h2>Payment details</h2>
+    <dl>
+        <dt>Bank</dt><dd>Example Bank plc</dd>
+        <dt>Account name</dt><dd>ACME Corp Systems Limited</dd>
+        <dt>Sort code</dt><dd>00&#8209;00&#8209;00</dd>
+        <dt>Account no.</dt><dd>00000000</dd>
+        <dt>IBAN</dt><dd>GB00 EXMP 0000 0000 0000 00</dd>
+        <dt>Reference</dt><dd>INV-2026-0184</dd>
+    </dl>
+</div>
+
+<footer>
+    Payment is due by <strong>17 September 2026</strong>. Late payment may incur statutory interest and a fixed
+    recovery charge under the Late Payment of Commercial Debts (Interest) Act 1998.
+    Queries: <strong>accounts@acme-corp-systems.example</strong> &middot; +44 1632 960 118
+</footer>
+
+</body>
+</html>
