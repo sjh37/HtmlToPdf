@@ -139,7 +139,7 @@ RG=my-resource-group
 LOCATION=northeurope
 ENV=htmltopdf-env
 APP=htmltopdf
-IMAGE=ghcr.io/sjh37/htmltopdf:latest
+IMAGE=ghcr.io/reversepoco/htmltopdf:latest
 RENDER_KEY=$(openssl rand -base64 32)
 
 az extension add --name containerapp --upgrade
@@ -260,7 +260,7 @@ pool:
   vmImage: ubuntu-latest
 
 variables:
-  imageRepository: sjh37/htmltopdf
+  imageRepository: reversepoco/htmltopdf
   containerRegistry: ghcr
   resourceGroup: my-resource-group
   containerAppName: htmltopdf
